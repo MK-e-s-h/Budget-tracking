@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker - Personal Finance Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">She.buildswebs Budget Tracker</h1>
+            <p class="header-subtitle">Take control of your personal finances</p>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <!-- Overview Cards -->
+        <div class="overview-grid">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Total Balance</span>
+                    <span class="icon">💰</span>
+                </div>
+                <div class="card-content">
+                    <div class="balance-amount" id="totalBalance">$3,327.00</div>
+                    <p class="balance-change">+$327.00 from last month</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Monthly Income</span>
+                    <span class="icon income">📈</span>
+                </div>
+                <div class="card-content">
+                    <div class="income-amount">$3,500.00</div>
+                    <p class="income-change">+12% from last month</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Monthly Expenses</span>
+                    <span class="icon expense">📉</span>
+                </div>
+                <div class="card-content">
+                    <div class="expense-amount">$173.00</div>
+                    <p class="expense-change">-8% from last month</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab-list">
+                <button class="tab-button active" data-tab="transactions">Transactions</button>
+                <button class="tab-button" data-tab="budgets">Budgets</button>
+                <button class="tab-button" data-tab="add">Add Transaction</button>
+            </div>
+
+            <!-- Transactions Tab -->
+            <div class="tab-content active" id="transactions">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Transactions</h2>
+                        <p class="card-description">Your latest financial activity</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="transactions-list" id="transactionsList">
+                            <!-- Transactions will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budgets Tab -->
+            <div class="tab-content" id="budgets">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Budget Overview</h2>
+                        <p class="card-description">Track your spending against your budget goals</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="budgets-list" id="budgetsList">
+                            <!-- Budgets will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Transaction Tab -->
+            <div class="tab-content" id="add">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Add New Transaction</h2>
+                        <p class="card-description">Record your income or expenses</p>
+                    </div>
+                    <div class="card-content">
+                        <form id="transactionForm" class="transaction-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Type</label>
+                                    <div class="type-buttons">
+                                        <button type="button" class="type-button" data-type="income">
+                                            📈 Income
+                                        </button>
+                                        <button type="button" class="type-button active" data-type="expense">
+                                            📉 Expense
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="amount">Amount</label>
+                                    <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <input type="text" id="description" placeholder="What was this transaction for?" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <input type="text" id="category" placeholder="e.g., Food, Transportation, Entertainment" required>
+                            </div>
+
+                            <button type="submit" class="submit-button">
+                                ➕ Add Transaction
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
